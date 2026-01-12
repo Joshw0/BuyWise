@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Wise</title>
+    <style>
+          body.gradient-bg { 
+                background: linear-gradient(135deg, #cc5500, #e66b00, #fff);
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+          }
+          
+          .container { 
+                max-width: 480px; 
+                margin: 48px auto; 
+                background: #fff; 
+                padding: 24px; 
+                border-radius: 8px; 
+                box-shadow: 0 6px 18px #ef9505f7; 
+                width: 90%;
+          }
+          
+          .container h2 { 
+                text-align: center; 
+                margin-bottom: 20px; 
+                color: #cc5500;
+                font-size: 28px;
+          }
+          
+          form {
+                display: flex;
+                flex-direction: column;
+          }
+          
+          input {
+                padding: 12px;
+                margin-bottom: 16px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 16px;
+          }
+          
+          button {
+                padding: 12px;
+                background-color: #cc5500;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: background-color 0.3s;
+          }
+          
+          button:hover {
+                background-color: #e66b00;
+          }
+          
+          p {
+                text-align: center;
+          }
+          
+          a {
+                color: #cc5500;
+                text-decoration: none;
+          }
+          
+          a:hover {
+                text-decoration: underline;
+          }
+          </style>
+</head>
+<body class="gradient-bg">
+    <div class="container">
+        <h2>Reset Password</h2>
+        <form action="" method="post" style="width: 100%;">
+             {% csrf_token %}
+            <input type="email" placeholder="Registered Email ID" required><br>
+            <input type="password" placeholder="New Password" required><br>
+            <button type="submit">Reset Password</button>
+        </form>
+        <p>Remembered your password? <a href="/login/">Login here</a></p>
+    </div>
+</body>
+</html>

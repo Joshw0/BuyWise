@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - BuyWise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Your existing CSS remains the same */
+        /* ======== General Styling ======== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #fff5e6, #ffffff);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ======== Admin Header ======== */
+        .admin-header {
+            background: linear-gradient(135deg, #ff7a00, #ff5500);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 122, 0, 0.3);
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 12px 25px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-item.logout {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-item.logout:hover {
+            background: rgba(255, 69, 0, 0.3);
+        }
+
+        /* ======== Dashboard Layout ======== */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* ======== Sidebar Navigation ======== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #fff5e6, #ffffff);
+            box-shadow: 2px 0 15px rgba(255, 122, 0, 0.15);
+            border-right: 2px solid #ff7a00;
+        }
+
+        .sidebar-header {
+            padding: 40px 30px;
+            border-bottom: 2px solid #ffe0b3;
+            background: #fffaf3;
+        }
+
+        .sidebar-header h3 {
+            color: #ff7a00;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 30px 0;
+        }
+
+        .nav-menu li {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 30px;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, #fff5e6, #ffffff);
+            color: #ff7a00;
+            border-left-color: #ff7a00;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #fff5e6, #ffffff);
+            color: #ff7a00;
+            border-left-color: #ff7a00;
+            font-weight: 600;
+            box-shadow: inset 0 0 20px rgba(255, 122, 0, 0.1);
+        }
+
+        .nav-link i {
+            width: 25px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        /* ======== Main Content Area ======== */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            margin-bottom: 30px;
+        }
+
+        .content-header h2 {
+            color: #ff7a00;
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* ======== User List Section ======== */
+        .user-management {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 122, 0, 0.15);
+            border: 2px solid #ffe0b3;
+        }
+
+        .section-title {
+            color: #ff7a00;
+            font-size: 24px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #fff5e6;
+        }
+
+        /* ======== User Table ======== */
+        .users-table-container {
+            overflow-x: auto;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .users-table th {
+            background: linear-gradient(135deg, #fff5e6, #ffffff);
+            color: #ff7a00;
+            font-weight: 600;
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid #ffe0b3;
+        }
+
+        .users-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ffe0b3;
+            color: #666;
+        }
+
+        .users-table tr:hover {
+            background: #fffaf3;
+        }
+
+        .users-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ======== User Profile ======== */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff7a00;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* ======== Status Badges ======== */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .status-inactive {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        /* ======== Action Buttons ======== */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-delete {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .btn-delete:hover {
+            background: #ffcdd2;
+            transform: translateY(-1px);
+        }
+
+        /* ======== Empty State ======== */
+        .empty-user-list {
+            text-align: center;
+            padding: 60px 40px;
+            background: #fffaf3;
+            border-radius: 15px;
+            border: 2px dashed #ff7a00;
+        }
+
+        .user-empty-icon {
+            font-size: 64px;
+            color: #ff7a00;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .empty-user-list h4 {
+            color: #ff7a00;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .empty-user-list p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        /* ======== Footer ======== */
+        .admin-footer {
+            background: linear-gradient(135deg, #ff7a00, #ff5500);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: auto;
+        }
+
+        /* ======== Statistics Cards ======== */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.1);
+            border: 2px solid #ffe0b3;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            color: #ff7a00;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff7a00;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ======== Responsive Design ======== */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid #ff7a00;
+            }
+
+            .nav-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 20px 0;
+            }
+
+            .nav-menu li {
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+
+            .nav-link {
+                padding: 15px 25px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                white-space: nowrap;
+            }
+
+            .nav-link:hover,
+            .nav-link.active {
+                border-left-color: transparent;
+                border-bottom-color: #ff7a00;
+                transform: translateY(-2px);
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .admin-header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .admin-nav {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-item {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            .user-management {
+                padding: 20px 15px;
+            }
+            
+            .users-table {
+                font-size: 14px;
+            }
+            
+            .users-table th,
+            .users-table td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ======== Admin Header ======== -->
+    <header class="admin-header">
+        <h1><i class="fas fa-shield-alt"></i> BuyWise Admin Dashboard</h1>
+        <nav class="admin-nav">
+            <a href="/logout/" class="nav-item logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </header>
+
+    <!-- ======== Dashboard Layout ======== -->
+    <div class="dashboard-container">
+        <!-- ======== Sidebar Navigation ======== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-cogs"></i> Administration</h3>
+            </div>
+            <ul class="nav-menu">
+                <li>
+                    <a href="/adminhome/" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="/userlist/" class="nav-link active">
+                        <i class="fas fa-users"></i>
+                        User List
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- ======== Main Content Area ======== -->
+        <main class="main-content">
+            <!-- ======== Content Header ======== -->
+            <div class="content-header">
+                <h2><i class="fas fa-users"></i> User Management</h2>
+                <p>Manage and monitor all platform users and their activities</p>
+            </div>
+
+            <!-- ======== Statistics Cards ======== -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">{{ users|length }}</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-number">{{ users|length }}</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+            </div>
+
+            <!-- ======== User List Section ======== -->
+            <div class="user-management">
+                <h3 class="section-title">
+                    <i class="fas fa-list"></i> All Users
+                </h3>
+
+                {% if users %}
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Date of Birth</th>
+                                <th>Gender</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>
+                                    <div class="user-profile">
+                                        {% if user.profile %}
+                                            <img src="{{ user.profile.url }}" alt="{{ user.name }}" class="user-avatar">
+                                        {% else %}
+                                            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Default Avatar" class="user-avatar">
+                                        {% endif %}
+                                        <div class="user-info">
+                                            <span class="user-name">{{ user.name|default:"Not provided" }}</span>
+                                            <span class="user-email">{{ user.email }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ user.username|default:"Not provided" }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    {% if user.dob %}
+                                        {{ user.dob|date:"M d, Y" }}
+                                    {% else %}
+                                        Not provided
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <!-- Debug gender display -->
+                                    <!-- Raw gender value: {{ user.gender }} -->
+                                    {% if user.gender == 'M' %}
+                                        Male
+                                    {% elif user.gender == 'F' %}
+                                        Female
+                                    {% elif user.gender == 'O' %}
+                                        Other
+                                    {% elif user.gender %}
+                                        {{ user.gender }} <!-- Show raw value if it exists but doesn't match -->
+                                    {% else %}
+                                        Not specified
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="status-badge status-active">Active</span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <form method="POST" action="{% url 'delete_user' user.id %}" style="display: inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn-action btn-delete" onclick="return confirmDelete()">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-user-list">
+                    <div class="user-empty-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>No Users Found</h4>
+                    <p>There are currently no users registered in the system.</p>
+                    <p>When users register on your platform, they will appear here for management.</p>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+
+    <!-- ======== Footer ======== -->
+    <footer class="admin-footer">
+        <p>&copy; 2025 BuyWise Admin Panel | Secure Administration Interface</p>
+    </footer>
+
+    <script>
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (confirm('Are you sure you want to logout from the admin panel?')) {
+                const originalContent = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging out...';
+                this.style.opacity = '0.7';
+                this.style.pointerEvents = 'none';
+                
+                setTimeout(() => {
+                    window.location.href = '/logout/';
+                }, 1000);
+            }
+        });
+
+        // Delete confirmation function
+        function confirmDelete() {
+            return confirm('Are you sure you want to delete this user? This action cannot be undone.');
+        }
+    </script>
+</body>
+</html>

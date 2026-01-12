@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | BuyWise</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #fff5e6, #ffffff);
+            min-height: 100vh;
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(255, 139, 0, 0.15);
+            border-left: 5px solid #ff8b00;
+        }
+
+        h1 {
+            color: #ff8b00;
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #fff7ed;
+            padding: 15px 20px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ff8b00;
+        }
+
+        .contact-item i {
+            font-size: 22px;
+            color: #ff8b00;
+        }
+
+        .contact-item span {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .return-front-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            background: linear-gradient(135deg, #ff8b00, #ff6a00);
+            color: #ffffff;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+        }
+
+        .return-front-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 139, 0, 0.35);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            .card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1><i class="fas fa-headset"></i> Contact Us</h1>
+
+        <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span><strong>Email:</strong> support@buywise.com</span>
+        </div>
+
+        <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span><strong>Phone:</strong> +91 XXXXX XXXXX</span>
+        </div>
+
+        <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span><strong>Support Hours:</strong> Mon – Sat, 9:00 AM – 6:00 PM</span>
+        </div>
+
+        <p class="note">
+            We usually respond within 24 hours.  
+            For urgent issues, please contact us during support hours.
+        </p>
+
+        <a href="{% url 'front' %}" class="return-front-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

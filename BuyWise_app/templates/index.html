@@ -1,0 +1,662 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuyWise - Compare Prices & Detect Fake Offers</title>
+  <link href="{% static 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap' %}" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' %}">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff7a00, #ff5500);
+      color: white;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* ======== Hero Section ======== */
+    .hero {
+      text-align: center;
+      padding: 120px 30px;
+      background: linear-gradient(135deg, #fff5e6, #ffffff);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="%23ff7a00"/></svg>');
+      background-size: 200px;
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-100px, -100px); }
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      color: #ff7a00;
+      margin-bottom: 20px;
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #555;
+      margin: 15px auto 30px;
+      max-width: 700px;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .hero button {
+      background: linear-gradient(135deg, #ff7a00, #ff5500);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 122, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(255, 122, 0, 0.4);
+    }
+
+    /* ======== Features Section ======== */
+    .features {
+      background-color: #fff;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .features h3 {
+      color: #ff7a00;
+      font-size: 36px;
+      margin-bottom: 50px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .features h3::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(135deg, #ff7a00, #ff5500);
+      border-radius: 2px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .feature {
+      border: 1px solid #ffe0b3;
+      border-radius: 15px;
+      padding: 30px 25px;
+      background: #fffaf3;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(135deg, #ff7a00, #ff5500);
+    }
+
+    .feature:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(255, 122, 0, 0.15);
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #ff7a00;
+      margin-bottom: 20px;
+    }
+
+    .feature h4 {
+      color: #ff7a00;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .feature p {
+      color: #666;
+      font-size: 15px;
+    }
+
+    /* ======== How It Works Section ======== */
+    .how-it-works {
+      background: linear-gradient(135deg, #fffaf0, #fff5e6);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .how-it-works h3 {
+      color: #ff7a00;
+      font-size: 36px;
+      margin-bottom: 50px;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .step {
+      background: white;
+      border-radius: 15px;
+      padding: 30px 20px;
+      box-shadow: 0 5px 20px rgba(255, 122, 0, 0.1);
+      flex: 1;
+      min-width: 250px;
+      max-width: 300px;
+      transition: transform 0.3s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-5px);
+    }
+
+    .step-number {
+      background: linear-gradient(135deg, #ff7a00, #ff5500);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0 auto 20px;
+    }
+
+    .step h4 {
+      color: #ff7a00;
+      margin-bottom: 15px;
+    }
+
+    /* ======== Login Modal ======== */
+    .login-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-modal.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .login-content {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+      transition: color 0.3s ease;
+    }
+
+    .close-modal:hover {
+      color: #ff7a00;
+    }
+
+    .login-content h3 {
+      color: #ff7a00;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .login-content p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .login-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .login-btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .login-btn.primary {
+      background: linear-gradient(135deg, #ff7a00, #ff5500);
+      color: white;
+    }
+
+    .login-btn.secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3);
+    }
+
+    /* ======== Footer ======== */
+    footer {
+      background: linear-gradient(135deg, #ff7a00, #ff5500);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .footer-links {
+      margin: 20px 0;
+    }
+
+    .footer-links a {
+      color: #fff5e6;
+      text-decoration: none;
+      margin: 0 15px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .social-icons {
+      margin: 20px 0;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 20px;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ======== Animations ======== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ======== Responsive Design ======== */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      nav a {
+        margin: 0 5px;
+      }
+
+      .hero {
+        padding: 80px 20px;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .login-buttons {
+        flex-direction: column;
+      }
+
+      .login-content {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======== Header ======== -->
+  <header>
+    <h1><i class="fas fa-shopping-cart"></i> BuyWise</h1>
+    <nav>
+      <a href="/index/">Home</a>
+      <a href="/register/">Sign Up</a>
+      <a href="/login/">Login</a>
+      <a href="/adminlogin/">Admin</a>
+
+    </nav>
+  </header>
+
+  <!-- ======== Hero Section ======== -->
+  <section class="hero">
+    <h2>Compare Prices. Detect Fake Offers. Shop Smarter.</h2>
+    <p>
+      BuyWise helps you find the best deals across top e-commerce sites and
+      ensures you never fall for fake discounts. With smart AI tools, we
+      analyze product prices, reviews, and trends — so you always make a wise choice.
+    </p>
+    <div class="hero-buttons">
+      <button id="compareNowBtn"><i class="fas fa-search"></i> Compare Now</button>
+      <button id="checkOfferBtn"><i class="fas fa-exclamation-triangle"></i> Check Fake Offer</button>
+    </div>
+  </section>
+
+  <!-- ======== Features Section ======== -->
+  <section class="features">
+    <h3>Our Smart Features</h3>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-money-bill-wave"></i>
+        </div>
+        <h4>💰 Price Comparison</h4>
+        <p>
+          Instantly compare product prices from Amazon, Flipkart, Myntra, and other leading platforms.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h4>⚠️ Fake Offer Detection</h4>
+        <p>
+          Detect fake or inflated discounts using AI-based price analysis and pattern detection.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <h4>🧠 Review Analysis</h4>
+        <p>
+          Identify fake reviews and unreliable sellers with smart sentiment and authenticity checks.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-bell"></i>
+        </div>
+        <h4>🔔 Price Drop Alerts</h4>
+        <p>
+          Get instant notifications when your favorite product's price falls below your budget.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h4>📊 Offer Authenticity Score</h4>
+        <p>
+          Every deal gets a 0–100 score that shows how real the offer truly is.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-puzzle-piece"></i>
+        </div>
+        <h4>🧾 Browser Extension</h4>
+        <p>
+          Check BuyWise offer ratings directly on e-commerce websites with our browser add-on.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== How It Works Section ======== -->
+  <section class="how-it-works">
+    <h3>How BuyWise Works</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Search Product</h4>
+        <p>Enter the product you're looking for in our search bar</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>Compare Prices</h4>
+        <p>See prices from multiple retailers in one place</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Check Authenticity</h4>
+        <p>Get our AI-powered score for offer authenticity</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h4>Shop Smart</h4>
+        <p>Make your purchase with confidence</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Login Modal ======== -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <h3>Login Required</h3>
+      <p>Please login to access this feature and start comparing prices or checking offer authenticity.</p>
+      <div class="login-buttons">
+        <a href="/login/" class="login-btn primary">Login Now</a>
+        <a href="/register/" class="login-btn secondary">Create Account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Footer ======== -->
+  <footer>
+    <p>© 2025 BuyWise | Compare Smart. Shop Wise.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a> | 
+      <a href="#">Terms of Use</a> | 
+      <a href="#">Contact</a>
+    </div>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Simple animation on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const features = document.querySelectorAll('.feature');
+      const steps = document.querySelectorAll('.step');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      features.forEach(feature => observer.observe(feature));
+      steps.forEach(step => observer.observe(step));
+
+      // Login Modal Functionality
+      const compareNowBtn = document.getElementById('compareNowBtn');
+      const checkOfferBtn = document.getElementById('checkOfferBtn');
+      const loginModal = document.getElementById('loginModal');
+      const closeModal = document.getElementById('closeModal');
+
+      // Open modal when buttons are clicked
+      compareNowBtn.addEventListener('click', function() {
+        loginModal.classList.add('active');
+      });
+
+      checkOfferBtn.addEventListener('click', function() {
+        loginModal.classList.add('active');
+      });
+
+      // Close modal when X is clicked
+      closeModal.addEventListener('click', function() {
+        loginModal.classList.remove('active');
+      });
+
+      // Close modal when clicking outside
+      loginModal.addEventListener('click', function(e) {
+        if (e.target === loginModal) {
+          loginModal.classList.remove('active');
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && loginModal.classList.contains('active')) {
+          loginModal.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

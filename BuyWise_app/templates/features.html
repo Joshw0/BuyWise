@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BuyWise Features</title>
+
+    <link rel="stylesheet" 
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #fff4e0, #ffffff);
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #ff8b00;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .feature-box i {
+            font-size: 28px;
+            color: #ff8b00;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            background: #ff8b00;
+            color: white;
+            padding: 12px 26px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚀 BuyWise Features</h1>
+
+    <div class="feature-box">
+        <i class="fas fa-search"></i>
+        <div>
+            <b>Smart Product Search</b>
+            <p>Paste product URL and get original details instantly.</p>
+        </div>
+    </div>
+
+    <div class="feature-box">
+        <i class="fas fa-tags"></i>
+        <div>
+            <b>Price Comparison</b>
+            <p>See original prices from multiple trusted websites.</p>
+        </div>
+    </div>
+
+    <div class="feature-box">
+        <i class="fas fa-shield-check"></i>
+        <div>
+            <b>Authenticity Check</b>
+            <p>Verify products using official domains & URL patterns.</p>
+        </div>
+    </div>
+
+    <div class="feature-box">
+        <i class="fas fa-history"></i>
+        <div>
+            <b>Search History</b>
+            <p>Track previously searched products easily.</p>
+        </div>
+    </div>
+
+    <div class="feature-box">
+        <i class="fas fa-robot"></i>
+        <div>
+            <b>AI Assistant</b>
+            <p>Ask anything about BuyWise and get instant help.</p>
+        </div>
+    </div>
+
+    <a href="{% url 'front' %}" class="back-btn">
+        <i class="fas fa-home"></i> Back to Home
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search History</title>
+    <link rel="stylesheet" 
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #fff4e0, #ffffff);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ff8b00;
+            margin-bottom: 20px;
+        }
+
+        .clear-all {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #ff8b00;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            float: right;
+        }
+
+        .clear-all:hover {
+            background: #e57800;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #ff8b00;
+            position: relative;
+        }
+
+        .query-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a4a4a;
+        }
+
+        .date {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            color: #e74c3c;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .delete-btn:hover {
+            color: #c0392b;
+        }
+        .return-front-btn {
+    padding: 10px 18px;
+    background: #ff8b00;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.return-front-btn:hover {
+    background: #e27800;
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <a href="{% url 'front' %}" class="return-front-btn">
+        <i class="fas fa-home"></i> Return to Front Page
+    </a>
+
+    <h2 class="title">
+        <i class="fas fa-history"></i> Search History
+        <a href="{% url 'clear_history' %}" class="clear-all">
+            Clear All
+        </a>
+    </h2>
+
+    {% for item in history %}
+    <div class="card">
+        <a href="{% url 'delete_history' item.id %}" class="delete-btn">
+            <i class="fas fa-trash"></i>
+        </a>
+
+        <div class="query-text">{{ item.search_text }}</div>
+        <div class="date">Searched on: {{ item.date }}</div>
+    </div>
+    {% empty %}
+    <p>No search history yet.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name|default:"Product Name Not Found" }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { font-family: "Poppins", sans-serif; background: #f7f7f7; padding: 20px; color: #333; }
+        .container { max-width: 1100px; margin: auto; }
+
+        .return-front-btn {
+            padding: 10px 18px; background: #ff8b00; color: white;
+            border-radius: 10px; font-weight: 600; text-decoration: none;
+            display: inline-block; margin-bottom: 20px; transition: 0.3s;
+        }
+        .return-front-btn:hover { background: #e27800; }
+
+        .card {
+            background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+        h2 { color: #ff8b00; margin-bottom: 15px; }
+
+        /* Main Product */
+        .product-info { display: flex; gap: 20px; flex-wrap: wrap; }
+        .product-img { width: 250px; height: 250px; object-fit: contain; background: #f0f0f0; border-radius: 12px; }
+        .product-details { flex: 1; }
+        .label { font-weight: 600; margin-top: 10px; }
+        .data { font-size: 18px; margin: 5px 0; }
+        .price-tag { font-size: 1.6rem; font-weight: bold; color: #2ecc71; }
+        .auth-yes { color: #2ecc71; font-weight: bold; }
+        .buy-btn { background: #ff9900; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: 600; transition: 0.3s; }
+        .buy-btn:hover { background: #e27800; }
+
+        .spec-list { padding-left: 20px; color: #555; }
+        .spec-list li { margin-bottom: 6px; }
+
+        /* Reviews Section */
+        .reviews-section { margin-top: 20px; }
+        .review-card {
+            background: linear-gradient(135deg, #fff9f0 0%, #ffffff 100%);
+            border-left: 4px solid #ff8b00;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .review-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .rating { font-size: 16px; font-weight: 600; color: #ff8b00; }
+        .rating i { color: #ffc107; margin-right: 2px; }
+        .site-badge {
+            background: #ff8b00;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .review-title { font-size: 16px; font-weight: 600; color: #333; margin: 8px 0; }
+        .review-text { color: #555; line-height: 1.6; margin: 10px 0; font-size: 14px; }
+        .reviewer { font-size: 13px; color: #888; font-style: italic; margin-top: 10px; }
+        .no-reviews { text-align: center; color: #888; padding: 20px; font-style: italic; }
+
+        /* Similar Products */
+        .similar-products-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; }
+        .mini-card {
+            background: #fff8f0; border-radius: 12px; border: 1px solid #ff8b00;
+            padding: 10px; width: 150px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex; flex-direction: column; align-items: center; min-height: 230px; position: relative;
+        }
+        .mini-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 8px; border-radius: 8px; background: #f0f0f0; }
+        .mini-name { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 4px; }
+        .mini-price { font-size: 13px; color: #2ecc71; font-weight: bold; margin-bottom: 4px; }
+        .mini-site { font-size: 12px; color: #ff5722; margin-bottom: 6px; }
+        .mini-cheapest { font-weight: bold; color: #2ecc71; }
+        .buy-btn-mini { background: #ff9900; color: white; font-size: 12px; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .buy-btn-mini:hover { background: #e27800; }
+
+        /* Price Comparison Table */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background: #ff8b00; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .cheapest-price { font-weight: bold; color: #2ecc71; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <a href="{% url 'front' %}" class="return-front-btn">
+        <i class="fas fa-home"></i> Back to Front Page
+    </a>
+
+    {% if error %}
+        <div class="card">
+            <p class="data auth-no">{{ error }}</p>
+        </div>
+    {% else %}
+       
+        <div class="card">
+            <h2><i class="fas fa-box"></i> {{ product.name|default:"Product Name Not Found" }}</h2>
+            <div class="product-info">
+                {% if product.image %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}" class="product-img">
+                {% else %}
+                    <img src="{% static 'images/placeholder.png' %}" alt="No Image" class="product-img">
+                {% endif %}
+                <div class="product-details">
+                    <p class="label">Current Price:</p>
+                    <p class="data price-tag">{{ product.price|default:"Price Not Available" }}</p>
+
+                    <p class="label">Authenticity:</p>
+                    <p class="data auth-yes">✔ Verified (Based on URL)</p>
+
+                    <p class="label">Buy Now:</p>
+                    <p class="data"><a href="{{ product.product_url }}" target="_blank" class="buy-btn">Visit Website</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-list-ul"></i> Specifications</h2>
+            {% if product.specifications %}
+            <ul class="spec-list">
+                {% for spec in product.specifications %}
+                    <li>{{ spec }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+                <p>No specifications available</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-star"></i> Customer Reviews</h2>
+            {% if product.reviews %}
+            <div class="reviews-section">
+                {% for review in product.reviews %}
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="rating">
+                            {% if review.rating != "N/A" %}
+                                <i class="fas fa-star"></i> {{ review.rating }}
+                            {% else %}
+                                <i class="fas fa-star"></i> Rating Not Available
+                            {% endif %}
+                        </span>
+                        <span class="site-badge">{{ review.site }}</span>
+                    </div>
+                    
+                    {% if review.title %}
+                    <h4 class="review-title">{{ review.title }}</h4>
+                    {% endif %}
+                    
+                    <p class="review-text">{{ review.text }}</p>
+                    <p class="reviewer">— {{ review.reviewer }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="no-reviews"><i class="fas fa-info-circle"></i> No reviews found for this product.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-store"></i> Similar Products</h2>
+            <div class="similar-products-grid">
+                {% for item in similar_products %}
+                <div class="mini-card">
+                    {% if item.image %}
+                        <img src="{{ item.image }}" alt="{{ item.name }}" class="mini-img">
+                    {% else %}
+                        <img src="{% static 'images/placeholder.png' %}" alt="No Image" class="mini-img">
+                    {% endif %}
+                    <p class="mini-name">{{ item.name|default:"Product Name" }}</p>
+                    <p class="mini-price">{{ item.price|default:"Price Not Available" }}</p>
+                    <p class="mini-site">From: {{ item.site }}</p>
+                    <a href="{{ item.url }}" target="_blank" class="buy-btn-mini">View</a>
+                </div>
+                {% empty %}
+                <p>No similar products found</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    {% endif %}
+</div>
+</body>
+</html>

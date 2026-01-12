@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Price Tracker</title>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #fff4e0, #ffffff);
+            padding: 40px;
+            color: #333;
+        }
+
+        .container { max-width: 900px; margin: auto; }
+
+        .title { font-size: 34px; font-weight: 700; color: #ff8b00; }
+        .subtitle { color: #555; margin-bottom: 25px; }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 4px solid #ff8b00;
+        }
+
+        .input-box { display: flex; gap: 10px; }
+        .input-box input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+        .input-box button {
+            padding: 12px 18px;
+            background: #ff8b00;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .price-big { font-size: 32px; font-weight: 700; color: #2c7be5; }
+        .product-name { font-size: 20px; font-weight: 600; }
+        .offer { color: green; font-weight: 600; }
+        .increase { color: red; font-weight: 600; }
+        .alert {
+            background: #fff7e6;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .history-row { display: flex; justify-content: space-between; }
+        .date { font-size: 12px; color: #777; }
+
+        .home-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: #ff8b00;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        canvas { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a href="{% url 'front' %}" class="home-btn">
+        <i class="fas fa-home"></i> Home
+    </a>
+
+    <h1 class="title">
+        <i class="fas fa-chart-line"></i> Product Price Tracker
+    </h1>
+    <p class="subtitle">Track current price, history & future offers</p>
+
+    <!-- TRACK PRODUCT -->
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="input-box">
+                <input type="url" name="product_url" placeholder="Paste product link" required>
+                <button type="submit"><i class="fas fa-search"></i> Track</button>
+            </div>
+        </form>
+    </div>
+
+    {% if history and history|length > 0 %}
+    <!-- CURRENT PRICE -->
+    <div class="card">
+        <div class="product-name">{{ history.0.product_name }}</div>
+        <div class="price-big">₹{{ history.0.new_price }}</div>
+        <div class="date">Last updated: {{ history.0.formatted_date }}</div>
+
+        {% if offer_detected %}
+        <div class="alert">🎉 Price dropped recently!</div>
+        {% endif %}
+        {% if upcoming_offer %}
+        <div class="alert">💡 {{ upcoming_offer }}</div>
+        {% endif %}
+    </div>
+
+    <!-- TIME RANGE SELECTOR & GRAPH -->
+    <div class="card">
+        <h3><i class="fas fa-chart-area"></i> Price History Graph</h3>
+        <div style="margin-bottom:10px;">
+            <label for="timeRange">Select Range:</label>
+            <select id="timeRange">
+                <option value="this_month">This Month</option>
+                <option value="past_month">Past Month</option>
+                <option value="last_2_months" selected>Last 2 Months</option>
+                <option value="all">All</option>
+            </select>
+        </div>
+        <canvas id="priceChart"></canvas>
+    </div>
+
+    <!-- PRICE HISTORY LIST -->
+    <div class="card">
+        <h3><i class="fas fa-clock"></i> Price History</h3>
+        {% for item in history %}
+        <div class="history-row">
+            <div>
+                ₹{{ item.new_price }}
+                {% if item.new_price < item.old_price %}
+                    <span class="offer">(Dropped)</span>
+                {% elif item.new_price > item.old_price %}
+                    <span class="increase">(Increased)</span>
+                {% endif %}
+            </div>
+            <div class="date">{{ item.formatted_date }}</div>
+        </div>
+        <hr>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+        <p>No price history available for this product.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- CHART.JS SCRIPT -->
+{% if history and history|length > 0 %}
+<script>
+const allHistory = [
+    {% for item in history %}
+        {date: "{{ item.formatted_date }}", price: {{ item.new_price }} },
+    {% endfor %}
+];
+
+let chartLabels = [];
+let chartPrices = [];
+
+function filterHistory(range) {
+    const now = new Date();
+    let filtered = allHistory;
+
+    if(range === "this_month") {
+        const start = new Date(now.getFullYear(), now.getMonth(), 1);
+        filtered = allHistory.filter(h => new Date(h.date) >= start);
+    } else if(range === "past_month") {
+        const start = new Date(now.getFullYear(), now.getMonth()-1, 1);
+        const end = new Date(now.getFullYear(), now.getMonth(), 0);
+        filtered = allHistory.filter(h => {
+            const d = new Date(h.date);
+            return d >= start && d <= end;
+        });
+    } else if(range === "last_2_months") {
+        const start = new Date();
+        start.setMonth(start.getMonth()-2);
+        filtered = allHistory.filter(h => new Date(h.date) >= start);
+    }
+
+    chartLabels = filtered.map(h => h.date);
+    chartPrices = filtered.map(h => h.price);
+}
+
+// Initialize chart
+filterHistory("last_2_months");
+let latestPriceIndex = chartPrices.length - 1;
+
+const ctx = document.getElementById("priceChart").getContext("2d");
+let priceChart = new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: chartLabels,
+        datasets: [{
+            label: "Price (₹)",
+            data: chartPrices,
+            borderWidth: 3,
+            tension: 0.4,
+            fill: true,
+            borderColor: "#2c7be5",
+            backgroundColor: "rgba(44,123,229,0.1)",
+            pointBackgroundColor: chartPrices.map((price, idx) => idx === latestPriceIndex ? "red" : "#2c7be5"),
+            pointRadius: chartPrices.map((price, idx) => idx === latestPriceIndex ? 6 : 3)
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const idx = context.dataIndex;
+                        const price = context.raw;
+                        const prevPrice = idx > 0 ? chartPrices[idx-1] : price;
+                        const diff = price - prevPrice;
+                        if(diff < 0) return `₹${price} (Dropped)`;
+                        if(diff > 0) return `₹${price} (Increased)`;
+                        return `₹${price} (No change)`;
+                    }
+                }
+            }
+        },
+        scales: {
+            y: { ticks: { callback: value => "₹" + value } }
+        }
+    }
+});
+
+// Update chart on selector change
+document.getElementById("timeRange").addEventListener("change", function(){
+    filterHistory(this.value);
+    latestPriceIndex = chartPrices.length - 1;
+    priceChart.data.labels = chartLabels;
+    priceChart.data.datasets[0].data = chartPrices;
+    priceChart.data.datasets[0].pointBackgroundColor = chartPrices.map((price, idx) => idx === latestPriceIndex ? "red" : "#2c7be5");
+    priceChart.data.datasets[0].pointRadius = chartPrices.map((price, idx) => idx === latestPriceIndex ? 6 : 3);
+    priceChart.update();
+});
+</script>
+{% endif %}
+
+</body>
+</html>

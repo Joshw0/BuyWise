@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Price Alerts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #f8f9fa, #e9f7ff);
+            color: #333;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding-bottom: 40px;
+        }
+
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ff6b00;
+        }
+
+        .return-front-btn {
+            padding: 10px 18px;
+            background: #ff8b00;
+            color: white;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            font-size: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff9f43, #ff7f27);
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .alert-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 14px;
+            border-left: 6px solid #ff8a3d;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(255,145,60,0.15);
+        }
+
+        .delete {
+            float: right;
+            color: #ff3b3b;
+            font-size: 18px;
+        }
+
+        a {
+            color: #ff6b00;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'front' %}" class="return-front-btn">
+        <i class="fas fa-home"></i> Return to Front Page
+    </a>
+
+    <h2><i class="fa fa-bell"></i> Manage Price Alerts</h2>
+
+    <div class="card">
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Product Name</label>
+            <input type="text" name="product_name" required>
+
+            <label>Target Price</label>
+            <input type="number" name="target_price" required>
+
+            <label>Product URL</label>
+            <input type="url" name="product_url" required>
+
+            <button type="submit">Add Price Alert</button>
+        </form>
+    </div>
+
+    <h3>Your Alerts</h3>
+
+    {% for alert in alerts %}
+        <div class="alert-box">
+
+            <b>{{ alert.product_name }}</b><br><br>
+
+            <b>Target Price:</b> ₹{{ alert.target_price }}<br>
+
+            <b>Current Price:</b>
+            {% if alert.current_price %}
+        ₹{{ alert.current_price }}
+    {% else %}
+        <span style="color: gray;">Fetching...</span>
+    {% endif %}
+            <br><br>
+
+            {% if alert.email_sent %}
+                <span style="color:green; font-weight:600;">
+                    ✅ Target price achieved — Email sent
+                </span>
+            {% else %}
+                <span style="color:#ff6b00;">
+                    ⏳ Waiting for target price
+                </span>
+            {% endif %}
+            <br><br>
+
+            <a href="{{ alert.product_url }}" target="_blank">View Product</a>
+
+            <a href="{% url 'delete_alert' alert.id %}" class="delete">
+                <i class="fa fa-trash"></i>
+            </a>
+
+        </div>
+    {% empty %}
+        <p style="text-align:center;">No alerts yet.</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
